@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ultimate Gaming RolePlay | SA-MP & open.mp Server</title>
+    <title>Ultimate Gaming RolePlay | Veliko Otvaranje 03.01.2027.</title>
     <style>
         :root {
-            --bg-dark: #0b0e14;
-            --bg-card: #131823;
+            --bg-dark: #090c12;
+            --bg-card: #121722;
+            --bg-card-hover: #171e2c;
             --accent: #f59e0b;
             --accent-hover: #d97706;
+            --red-glow: #ef4444;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --border: #1f2937;
@@ -17,9 +19,10 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
         
+        /* Hero sekcija */
         header {
-            background: linear-gradient(rgba(11, 14, 20, 0.82), rgba(11, 14, 20, 0.96)), url('slika%20(1).png') center/cover no-repeat;
-            padding: 90px 20px 70px;
+            background: linear-gradient(rgba(9, 12, 18, 0.80), rgba(9, 12, 18, 0.97)), url('slika%20(1).png') center/cover no-repeat;
+            padding: 80px 20px 65px;
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
@@ -28,7 +31,7 @@
             background: rgba(245, 158, 11, 0.15);
             color: var(--accent);
             border: 1px solid var(--accent);
-            padding: 5px 14px;
+            padding: 6px 16px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
@@ -36,10 +39,46 @@
             margin-bottom: 16px;
             text-transform: uppercase;
         }
-        h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+        h1 { font-size: 2.9rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
         h1 span { color: var(--accent); }
-        .subtitle { color: var(--text-muted); max-width: 650px; margin: 0 auto 30px; font-size: 1.1rem; }
-        
+        .subtitle { color: var(--text-muted); max-width: 720px; margin: 0 auto 28px; font-size: 1.1rem; }
+
+        /* Countdown Timer */
+        .launch-box {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            background: rgba(18, 23, 34, 0.9);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 22px 20px;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
+        }
+        .launch-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .launch-title span { color: var(--accent); }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .time-unit {
+            background: #090c10;
+            border: 1px solid #263042;
+            border-radius: 10px;
+            padding: 12px 18px;
+            min-width: 85px;
+        }
+        .time-unit .num { display: block; font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+        .time-unit .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* IP Box & Buttons */
         .ip-container {
             display: inline-flex;
             flex-wrap: wrap;
@@ -80,22 +119,52 @@
         .btn-discord { background: #5865F2; color: #fff; }
         .btn-discord:hover { background: #4752C4; }
 
-        .container { max-width: 1160px; margin: 0 auto; padding: 60px 20px; }
-        .section-title { text-align: center; font-size: 2rem; margin-bottom: 10px; }
-        .section-desc { text-align: center; color: var(--text-muted); margin-bottom: 45px; }
+        /* Announcement Banner */
+        .promo-banner {
+            background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(239,68,68,0.12));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .promo-banner span { color: var(--accent); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        /* Container & Sections */
+        .container { max-width: 1180px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 10px; }
+        .section-desc { text-align: center; color: var(--text-muted); margin-bottom: 45px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* Feature Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 26px;
+            padding: 25px;
             transition: 0.25s;
         }
-        .card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .card h3 { color: var(--accent); margin-bottom: 10px; font-size: 1.25rem; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; }
+        .card:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-3px); }
+        .card h3 { color: var(--accent); margin-bottom: 12px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .card ul { list-style: none; padding-left: 0; }
+        .card ul li {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
+        }
+        .card ul li::before {
+            content: "▸";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .card ul li strong { color: #e5e7eb; }
 
+        /* Gallery */
         .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
         .gallery-item {
             background: var(--bg-card);
@@ -109,7 +178,7 @@
         .gallery-item img { width: 100%; height: 180px; object-fit: cover; display: block; background: #1e2533; }
         .gallery-caption { padding: 10px 14px; font-weight: 600; font-size: 0.88rem; color: var(--text-muted); text-align: center; }
 
-        /* Lightbox s navigacijom */
+        /* Lightbox */
         .lightbox {
             display: none;
             position: fixed;
@@ -138,53 +207,115 @@
 <body>
 
     <header>
-        <div class="badge">SA-MP & open.mp Kompatibilan</div>
+        <div class="badge">SA-MP & open.mp Kompatibilan • CroHerze Edit</div>
         <h1>Ultimate Gaming <span>RolePlay</span></h1>
-        <p class="subtitle">Novi početak, svježe resetirana imovina, dinamična burza zlata, 21 unikatan posao i početni bonus za sve nove igrače!</p>
+        <p class="subtitle">Brža i zabavnija ekonomija, kompletno resetirana imovina, velike aukcije na otvaranju, napredni sustavi i besplatni novogodišnji pokloni!</p>
         
+        <div class="launch-box">
+            <div class="launch-title">🔥 Veliko otvaranje: <span>03.01.2027. u 20:00h</span></div>
+            <div class="countdown" id="countdown">
+                <div class="time-unit"><span class="num" id="days">00</span><span class="label">Dana</span></div>
+                <div class="time-unit"><span class="num" id="hours">00</span><span class="label">Sati</span></div>
+                <div class="time-unit"><span class="num" id="minutes">00</span><span class="label">Minuta</span></div>
+                <div class="time-unit"><span class="num" id="seconds">00</span><span class="label">Sekundi</span></div>
+            </div>
+        </div>
+
         <div class="ip-container">
             <span class="ip-text" id="serverIp">151.247.205.250:7801</span>
             <button class="btn" onclick="copyIP()" id="copyBtn">📋 Kopiraj IP</button>
             <a href="https://open.mp" target="_blank" class="btn">🚀 Preuzmi open.mp</a>
-            <a href="#" target="_blank" class="btn btn-discord">💬 Discord Server</a>
+            <!-- Zamijeni # svojim Discord linkom -->
+            <a href="#" target="_blank" class="btn btn-discord">💬 Discord & Prijave</a>
         </div>
     </header>
 
+    <div class="promo-banner">
+        🎄 <span>NOVOGODIŠNJA AKCIJA & OTVARANJE:</span> Otvorene su prijave za <span>Liderei, GameSupporte i Admine</span> • Na otvaranju vas čekaju <span>Novogodišnji pokloni, VIP paketi i velike Aukcije</span>!
+    </div>
+
     <section class="container">
-        <h2 class="section-title">Što te čeka na serveru?</h2>
-        <p class="section-desc">Pažljivo dorađen CroHerze edit s fokusom na zabavu, poštenu ekonomiju i stalnu akciju.</p>
+        <h2 class="section-title">Sustavi i mogućnosti na serveru</h2>
+        <p class="section-desc">Sve je dizajnirano tako da ne morate raditi satima da biste nešto stvorili — čista akcija, trgovina i zabava od prve minute.</p>
         
         <div class="grid">
             <div class="card">
-                <h3>🪂 Adrenalinski uvod & Bonus</h3>
-                <p>Bez dosadnih tutorijala! Registraciju započinješ skokom padobranom iznad Los Santosa, a uz <strong>/pocetnistats</strong> odmah dobivaš <strong>Level 6 i $400,000</strong>.</p>
+                <h3>🪂 Uvod, Ekonomija & Pokloni</h3>
+                <ul>
+                    <li><strong>Skok padobranom</strong> pri registraciji iznad Los Santosa umjesto dosadnih tutorijala.</li>
+                    <li><strong>/pocetnistats:</strong> Odmah preuzmite <strong>Level 6 i $400,000</strong> za brzi start.</li>
+                    <li><strong>Brža ekonomija:</strong> Balansirane zarade tako da svojim trudom brzo dolazite do kuća, auta i firmi.</li>
+                    <li><strong>Novogodišnji pokloni & VIP-ovi:</strong> Posebne nagrade na otvaranju + dnevni bonusi (<strong>/nagrada</strong>) i moderan UCP/Stats pregled.</li>
+                </ul>
             </div>
+
             <div class="card">
-                <h3>🪙 Burza Zlata & Pljačka Zlatare</h3>
-                <p>Prati kretanje cijena zlata u stvarnom vremenu (<strong>/zlatara</strong>), trguj polugama ili okupi ekipu i pokreni napetu pljačku trezora uz alarm za PD/FBI/SWAT!</p>
+                <h3>🔨 Aukcije, Pijaca & Izložba Vozila</h3>
+                <ul>
+                    <li><strong>Velike aukcije:</strong> Nadmetanje za ekskluzivne kuće, firme, automobile i motore.</li>
+                    <li><strong>Pijaca polovnih automobila:</strong> Kupnja i prodaja rabljenih vozila na jednom mjestu.</li>
+                    <li><strong>Izložba automobila & Tuniranje:</strong> Pokažite svoje sređene jurilice i kompletno ih tunirajte.</li>
+                    <li><strong>Direktna preprodaja:</strong> Prodaja kuća, stanova i motora izravno drugim igračima + <strong>sustav kacige</strong> za motoriste.</li>
+                </ul>
             </div>
+
             <div class="card">
-                <h3>🏠 Svježe resetirana imovina</h3>
-                <p>Sve kuće, stanovi, vikendice, hoteli i firme su resetirani i slobodni za kupnju po realnim cijenama. Idealna prilika da izgradiš svoje carstvo od nule.</p>
+                <h3>🏠 Imovina, Interijeri & Firme</h3>
+                <ul>
+                    <li><strong>100% resetirana imovina:</strong> Sve kuće, stanovi, vikendice, hoteli i firme su slobodni za kupnju.</li>
+                    <li><strong>Biranje i promjena interijera:</strong> Odaberite željeni interijer pri kupnji kuće/stana/hotela i promijenite ga kad god poželite.</li>
+                    <li><strong>Dinamično kreiranje u igri:</strong> Admini mogu u svakom trenutku kreirati nove kuće, stanove, vikendice, hotele i firme.</li>
+                    <li><strong>Raznovrsne firme:</strong> Kiosci, trgovine, odjeća, frizeri, burgeri, gunshopovi i firme poslova.</li>
+                </ul>
             </div>
+
             <div class="card">
-                <h3>💼 21 aktivni posao & Dinamični GPS</h3>
-                <p>Od vozača LS autobusa i mehaničara do odvjetnika, džeparoša i lažnog policajca — svi poslovi i lokacije su pregledno povezani kroz <strong>/poslovi</strong> i <strong>/gps</strong>.</p>
+                <h3>🪙 Burza Zlata & Velike Pljačke</h3>
+                <ul>
+                    <li><strong>Burza Zlata (/zlatara):</strong> Dinamične cijene koje se mijenjaju uživo — kupujte, prodajte u zlatarama ili preprodajte igračima.</li>
+                    <li><strong>Pljačka Zlatare, Banke i Bankomata:</strong> Napete pljačke trezora i bankomata uz tihi alarm za centralu i LS News obavijesti.</li>
+                    <li><strong>Ilegalna proizvodnja:</strong> Sadnja droge, skladištenje droge i materijala u kućama, izrada oružja te <strong>sastavljanje bombi</strong> od materijala!</li>
+                </ul>
             </div>
+
             <div class="card">
-                <h3>🎁 Dnevne nagrade & Mini-igre</h3>
-                <p>Preuzmi svoj bonus svaki dan putem <strong>/nagrada</strong> i sudjeluj u server eventima: lov na blago, brzi kvizovi, brzo tipkanje i bingo izvlačenja.</p>
+                <h3>💼 21+ Unikatnih Poslova</h3>
+                <ul>
+                    <li><strong>Farmer & Ribar:</strong> Muzite krave, sijte pšenicu na farmi ili pecajte i prodajte ribu.</li>
+                    <li><strong>Ilegalni i specijalni poslovi:</strong> Lažni policajac, prostitutka (usluge za novac), džeparoš, car jacker, hacker i odvjetnik.</li>
+                    <li><strong>Mehaničar & Prijevoz:</strong> Mehaničari dopunjavaju gorivo, popravljaju i šlepaju vozila s puta; uz to su tu LS Bus, kamiondžija, pilot, rudar i mnogi drugi.</li>
+                </ul>
             </div>
+
             <div class="card">
-                <h3>🛡️ Napredna zaštita (CileX + open.mp)</h3>
-                <p>Stabilan server bez cheatera i crashera, uz potpunu podršku za novi open.mp launcher i klasični SA-MP 0.3.7 klijent.</p>
+                <h3>🚔 Državne Službe & Organizacije</h3>
+                <ul>
+                    <li><strong>LSPD, FBI & S.W.A.T oprema:</strong> Postavljanje <strong>rotirke/sirene na privatna vozila</strong> na dužnosti i <strong>Radar / Spike (šiljci) sustav</strong> za zaustavljanje bjegunaca.</li>
+                    <li><strong>Offline upravljanje:</strong> Lideri i admini mogu izbaciti neaktivne članove iz organizacija, bandi, mafija, GS-a ili Admin tima čak i kad su offline!</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🎰 Kockarnica, Bingo & Eventi</h3>
+                <ul>
+                    <li><strong>Blackjack kladionica & Bingo:</strong> Okušajte sreću u Blackjacku ili pratite server Bingo izvlačenja.</li>
+                    <li><strong>Dinamični eventi u igri:</strong> Kreiranje utrka i evenata uživo, lov na blago, kvizovi i brzo tipkanje.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🛡️ Napredni Anti-Cheat & open.mp</h3>
+                <ul>
+                    <li><strong>Snažna zaštita:</strong> Detektira i blokira teleportiranje (portanje), nedozvoljeno oružje, speed/money hack i crashere.</li>
+                    <li><strong>Puna podrška:</strong> Igrajte putem klasičnog SA-MP 0.3.7 klijenta ili novog <strong>open.mp</strong> launchera uz enkripciju prometa.</li>
+                </ul>
             </div>
         </div>
     </section>
 
     <section class="container" style="padding-top: 10px;">
         <h2 class="section-title">Galerija iz igre (38 slika)</h2>
-        <p class="section-desc">Klikni na bilo koju sliku za povećanje i listanje.</p>
+        <p class="section-desc">Klikni na bilo koju sliku za povećanje i listanje kroz cijelu prezentaciju.</p>
         <div class="gallery" id="galleryGrid"></div>
     </section>
 
@@ -199,10 +330,36 @@
     </div>
 
     <footer>
-        <p><strong>Ultimate Gaming RolePlay</strong> &copy; 2026 | IP: <strong>151.247.205.250:7801</strong></p>
+        <p><strong>Ultimate Gaming RolePlay</strong> &copy; 2027 | Otvaranje: <strong>03.01.2027. u 20:00h</strong> | IP: <strong>151.247.205.250:7801</strong></p>
     </footer>
 
     <script>
+        // Odbrojavanje do 03.01.2027. u 20:00h
+        const targetDate = new Date("2027-01-03T20:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("countdown").innerHTML = "<div style='font-size:1.4rem; font-weight:800; color:#10b981;'>🚀 SERVER JE OTVOREN! PRIDRUŽI SE ODMAH!</div>";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Galerija 38 slika
         const totalImages = 38;
         let currentIndex = 1;
         const galleryGrid = document.getElementById('galleryGrid');
